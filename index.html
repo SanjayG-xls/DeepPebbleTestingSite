@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Deep Pebble Tech - Innovative Solutions</title>
+    
+    <!-- Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN --><script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles and Animations --><style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Tailwind gray-50 */
+        }
+        
+        /* Custom class for active nav links (scrollspy) */
+        .nav-link-active {
+            color: #2563eb; /* Tailwind blue-600 */
+            font-weight: 600;
+        }
+        
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.17, 0.55, 0.55, 1), transform 0.8s cubic-bezier(0.17, 0.55, 0.55, 1);
+            transition-delay: 0.1s;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays for children */
+        .reveal-stagger > * {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal-stagger.active > *:nth-child(1) { transition-delay: 0.1s; }
+        .reveal-stagger.active > *:nth-child(2) { transition-delay: 0.2s; }
+        .reveal-stagger.active > *:nth-child(3) { transition-delay: 0.3s; }
+        .reveal-stagger.active > *:nth-child(4) { transition-delay: 0.4s; }
+        .reveal-stagger.active > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- FAQ Accordion Styles --- */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px; /* Adjust as needed */
+        }
+        
+        .faq-item .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* --- Hero Gradient Animation --- */
+        .hero-gradient {
+            background: linear-gradient(-45deg, #1d4ed8, #3b82f6, #0e7490, #14b8a6);
+            background-size: 400% 400%;
+            animation: gradient-flow 15s ease infinite;
+        }
+        
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Custom Button Hover Effect --- */
+        .btn-primary {
+            @apply px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50;
+        }
+
+        /* --- Header Scroll Shadow --- */
+        .header-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        /* --- Explore Grid Card Hover Effects --- */
+        .explore-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .explore-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- ===== Header ===== --><header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo --><a href="#home" class="text-2xl font-bold text-gray-900">
+                Deep<span class="text-blue-600">Pebble</span>
+            </a>
+            
+            <!-- Desktop Navigation --><div class="hidden md:flex space-x-6 lg:space-x-8">
+                <a href="#about" class="nav-link text-gray-600 hover:text-blue-600 transition-colors duration-200">About Us</a>
+                <a href="#products" class="nav-link text-gray-600 hover:text-blue-600 transition-colors duration-200">Products</a>
+                <a href="#faq" class="nav-link text-gray-600 hover:text-blue-600 transition-colors duration-200">FAQ</a>
+                <a href="#contact" class="nav-link text-gray-600 hover:text-blue-600 transition-colors duration-200">Contact</a>
+                <a href="#blog" class="nav-link text-gray-600 hover:text-blue-600 transition-colors duration-200">Blog</a>
+            </div>
+            
+            <!-- Mobile Menu Button --><button id="menu-open-btn" class="md:hidden p-2 rounded-md hover:bg-gray-100 focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6 text-gray-800"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===== Side Panel (Mobile Menu) ===== --><aside id="side-panel" class="fixed top-0 left-0 w-72 h-full bg-white z-[60] shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <!-- Panel Header --><div class="flex justify-between items-center mb-10">
+                <a href="#home" class="text-2xl font-bold text-gray-900">
+                    Deep<span class="text-blue-600">Pebble</span>
+                </a>
+                <button id="menu-close-btn" class="p-2 rounded-md hover:bg-gray-100 focus:outline-none">
+                    <i data-lucide="x" class="w-6 h-6 text-gray-800"></i>
+                </button>
+            </div>
+            
+            <!-- Panel Navigation --><nav class="flex flex-col space-y-4">
+                <a href="#about" class="mobile-nav-link text-lg text-gray-700 hover:text-blue-600 transition-colors duration-200 py-2">About Us</a>
+                <a href="#products" class="mobile-nav-link text-lg text-gray-700 hover:text-blue-600 transition-colors duration-200 py-2">Products</a>
+                <a href="#faq" class="mobile-nav-link text-lg text-gray-700 hover:text-blue-600 transition-colors duration-200 py-2">FAQ</a>
+                <a href="#contact" class="mobile-nav-link text-lg text-gray-700 hover:text-blue-600 transition-colors duration-200 py-2">Contact</a>
+                <a href="#blog" class="mobile-nav-link text-lg text-gray-700 hover:text-blue-600 transition-colors duration-200 py-2">Blog</a>
+            </nav>
+        </div>
+    </aside>
+    <!-- Overlay for side panel --><div id="overlay" class="fixed inset-0 bg-black/30 z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- ===== Main Content ===== --><main>
+
+        <!-- --- Hero Section --- --><section id="home" class="relative hero-gradient min-h-screen flex items-center justify-center text-white overflow-hidden pt-20">
+            <div class="absolute inset-0 bg-black/20"></div> <!-- Subtle overlay --><div class="relative z-10 text-center p-6 reveal active">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    Innovate. Integrate. Inspire.
+                </h1>
+                <p class="text-lg md:text-2xl font-light text-gray-200 mb-10 max-w-3xl mx-auto">
+                    Deep Pebble Tech unlocks the future of technology, one solution at a time.
+                </p>
+                <a href="#explore-page" class="inline-block px-8 py-4 bg-white text-blue-700 font-semibold rounded-lg shadow-lg hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl text-lg">
+                    Explore
+                </a>
+            </div>
+        </section>
+
+        <!-- --- Explore Page (New Section) --- --><section id="explore-page" class="section py-20 md:py-28 bg-gray-900 text-white min-h-screen flex items-center">
+            <div class="container mx-auto px-6">
+                <!-- Text removed as requested -->
+                
+                <!-- New Grid Layout based on the image -->
+                <div class="grid grid-cols-1 md:grid-cols-4 md:auto-rows-min gap-6 reveal-stagger max-w-6xl mx-auto">
+                    
+                    <!-- Large Card: Products (Left) --><a href="#products" class="explore-card bg-zinc-800 rounded-xl p-8 md:col-span-2 md:row-span-2 flex flex-col justify-end relative overflow-hidden min-h-[500px] md:min-h-full">
+                        <div class="absolute top-4 right-4 text-gray-500 hover:text-white hover:scale-105 transition-transform"><i data-lucide="arrow-up-right" class="w-6 h-6"></i></div>
+                        <div class="mt-auto">
+                            <h4 class="text-gray-400 text-sm uppercase font-medium mb-2">More Offers</h4>
+                            <h3 class="text-4xl lg:text-5xl font-bold leading-tight mb-4">There is something else for you</h3>
+                            <p class="text-gray-300 mb-6 max-w-sm">Explore our diverse range of innovative products and solutions.</p>
+                            <button class="bg-gray-700 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors w-max flex items-center space-x-2">
+                                <span>All products</span>
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        
+
+                    <!-- Medium Card: Blog (Top Right) --><a href="#blog" class="explore-card bg-zinc-700 rounded-xl p-8 md:col-span-2 md:row-span-1 flex flex-col justify-end relative overflow-hidden min-h-[300px]">
+                        <div class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors"><i data-lucide="arrow-up-right" class="w-6 h-6"></i></div>
+                        <h4 class="text-gray-400 text-sm uppercase font-medium mb-2">World of Hearing Technology</h4>
+                        <h3 class="text-4xl font-bold leading-tight">View our blog</h3>
+                        <div class="absolute right-0 bottom-0 p-4">
+                            <i data-lucide="notebook-text" class="w-20 h-20 text-gray-600 opacity-50"></i>
+                        </div>
+                    </a>
+
+                    <!-- Small Card: About Us (Bottom Right 1) --><a href="#about" class="explore-card bg-purple-600 rounded-xl p-8 md:col-span-1 md:row-span-1 flex flex-col justify-between relative overflow-hidden min-h-[250px]">
+                        <div class="absolute top-4 right-4 text-purple-200 hover:text-white transition-colors"><i data-lucide="arrow-up-right" class="w-6 h-6"></i></div>
+                        <h4 class="text-purple-200 text-sm uppercase font-medium">Discover Our History</h4>
+                        <h3 class="text-3xl font-bold leading-tight mt-auto">About us</h3>
+                        <div class="absolute bottom-0 right-0 p-4">
+                            <i data-lucide="users" class="w-16 h-16 text-purple-700 opacity-50"></i>
+                        </div>
+                    </a>
+
+                    <!-- Small Card: Contact Us (Bottom Right 2) --><a href="#contact" class="explore-card bg-lime-500 rounded-xl p-8 md:col-span-1 md:row-span-1 flex flex-col justify-between relative overflow-hidden min-h-[250px]">
+                        <div class="absolute top-4 right-4 text-lime-200 hover:text-white transition-colors"><i data-lucide="arrow-up-right" class="w-6 h-6"></i></div>
+                        <h4 class="text-lime-200 text-sm uppercase font-medium">Have Some Questions?</h4>
+                        <h3 class="text-3xl font-bold leading-tight mt-auto">Contact us</h3>
+                        <div class="absolute bottom-0 right-0 p-4">
+                            <i data-lucide="send" class="w-16 h-16 text-lime-600 opacity-50"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- About Us Section --- --><section id="about" class="section py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+
+                <!-- Section Header --><div class="text-center mb-16 reveal">
+                    <span class="text-blue-600 font-semibold uppercase tracking-wider">About Us</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+                        Who We Are
+                    </h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">
+                        Learn more about our mission, our values, and the team driving Deep Pebble Tech forward.
+                    </p>
+                </div>
+
+                <!-- Row 1: Our Mission (Text Left, Image Right) --><div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center mb-20 reveal">
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Our Mission</h3>
+                        <p class="text-gray-600 text-lg mb-4 leading-relaxed">
+                            Deep Pebble Tech is a pioneering force in the tech industry, dedicated to crafting intelligent and scalable solutions that drive progress. Our team of expert engineers, data scientists, and creative thinkers collaborates to turn complex challenges into simple, elegant realities.
+                        </p>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Our mission is to empower businesses with cutting-edge technology, fostering innovation and efficiency. We believe in building long-lasting partnerships based on trust, transparency, and a shared vision for success.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://placehold.co/600x450/3b82f6/white?text=Our+Mission&font=inter" alt="Our Mission" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <!-- Row 2: Why Us (Image Left, Text Right) --><div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center mb-20 reveal">
+                    <div class="md:order-last">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Why Choose Us?</h3>
+                        <p class="text-gray-600 text-lg mb-4 leading-relaxed">
+                            Choosing Deep Pebble means choosing a partner committed to your success. We don't just deliver products; we deliver outcomes. Our agile methodology, commitment to R&D, and client-centric approach set us apart.
+                        </p>
+                        <ul class="space-y-3 text-gray-600 text-lg leading-relaxed">
+                            <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-blue-600 mr-3 mt-1 flex-shrink-0"></i> <strong>Expert Team:</strong> A dedicated team of industry veterans.</li>
+                            <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-blue-600 mr-3 mt-1 flex-shrink-0"></i> <strong>Proven Results:</strong> A track record of successful deployments.</li>
+                            <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-blue-600 mr-3 mt-1 flex-shrink-0"></i> <strong>Scalable Solutions:</strong> Technology that grows with you.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="https://placehold.co/600x450/14b8a6/white?text=Why+Us&font=inter" alt="Why Choose Us" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <!-- Row 3: Our Aim (Text Left, Image Right) --><div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center mb-20 reveal">
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Our Aim</h3>
+                        <p class="text-gray-600 text-lg mb-4 leading-relaxed">
+                            Our aim is to be the global leader in accessible artificial intelligence and data analytics. We strive to democratize technology, making powerful tools available to businesses of all sizes, from startups to enterprise-level corporations.
+                        </p>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            We are focused on sustainability, ethical AI, and creating a positive technological footprint that benefits not only our clients but society as a whole.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://placehold.co/600x450/6366f1/white?text=Our+Aim&font=inter" alt="Our Aim" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <!-- Row 4: Founder's Note (Image Left, Text Right) --><div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center reveal">
+                    <div class="md:order-last">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">A Note From Our Founders</h3>
+                        <p class="text-gray-600 text-lg mb-4 leading-relaxed italic">
+                            "When we started Deep Pebble Tech, we had one simple goal: to solve real-world problems with data. We saw a gap between the potential of AI and its practical application. Today, I'm proud to lead a team that bridges that gap every single day, turning 'what if' into 'what is.' Our journey is just beginning."
+                        </p>
+                        <p class="text-gray-900 font-semibold text-lg">
+                            - Alex & Jamie, Co-Founders
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://placehold.co/600x450/8b5cf6/white?text=Founders&font=inter" alt="Founders" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- --- Our Products Section --- --><section id="products" class="section py-20 md:py-28 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-blue-600 font-semibold uppercase tracking-wider">Our Products</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+                        Technology That Drives You Forward
+                    </h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-stagger">
+                    <!-- Product Card 1 --><div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer">
+                        <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="brain-circuit" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">PebbleCore AI</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Our flagship AI platform that offers unparalleled machine learning capabilities, predictive analytics, and intelligent automation for your business.
+                        </p>
+                    </div>
+                    
+                    <!-- Product Card 2 --><div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer">
+                        <div class="bg-teal-100 text-teal-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="database-zap" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">DeepStream Data</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            A high-velocity data streaming and processing solution designed to handle massive-scale real-time data ingestion and analytics.
+                        </p>
+                    </div>
+                    
+                    <!-- Product Card 3 --><div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer">
+                        <div class="bg-indigo-100 text-indigo-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="globe-2" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">GeoPebble Analytics</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Harness the power of location with our advanced geospatial analysis tool, providing deep insights for logistics, marketing, and urban planning.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- Blog Section (Placeholder) --- --><section id="blog" class="section py-20 md:py-28 bg-zinc-800 text-white">
+            <div class="container mx-auto px-6 text-center reveal">
+                <span class="text-blue-400 font-semibold uppercase tracking-wider">Our Insights</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-6">
+                    Our Latest Blog Posts
+                </h2>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-8">
+                    Stay updated with the latest in technology, industry trends, and Deep Pebble Tech news.
+                </p>
+                <div class="bg-zinc-700 p-8 rounded-lg shadow-lg max-w-xl mx-auto">
+                    <h3 class="text-2xl font-semibold mb-4">Coming Soon!</h3>
+                    <p class="text-gray-400">
+                        We're busy crafting insightful articles and updates for you. Check back soon for our first posts!
+                    </p>
+                    <button class="mt-6 btn-primary bg-blue-500 hover:bg-blue-600">
+                        Subscribe for Updates
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- FAQ Section --- --><section id="faq" class="section py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-blue-600 font-semibold uppercase tracking-wider">FAQ</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+                        Frequently Asked Questions
+                    </h2>
+                </div>
+                
+                <div class="space-y-6 reveal">
+                    <!-- FAQ Item 1 --><div class="faq-item bg-gray-50 rounded-lg border border-gray-200 overflow-hidden">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="text-lg font-semibold text-gray-800">What industries does Deep Pebble Tech serve?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-blue-600 flex-shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-6 pb-6">
+                            <p class="text-gray-600 leading-relaxed">
+                                We provide solutions for a wide range of industries, including finance, healthcare, e-commerce, logistics, and telecommunications. Our platforms are designed to be flexible and adaptable to various business needs.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 2 --><div class="faq-item bg-gray-50 rounded-lg border border-gray-200 overflow-hidden">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="text-lg font-semibold text-gray-800">How does PebbleCore AI integrate with existing systems?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-blue-600 flex-shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-6 pb-6">
+                            <p class="text-gray-600 leading-relaxed">
+                                PebbleCore AI is built with a robust API-first architecture, allowing for seamless integration with your existing CRMs, ERPs, and data warehouses. We provide comprehensive documentation and support to ensure a smooth implementation.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 3 --><div class="faq-item bg-gray-50 rounded-lg border border-gray-200 overflow-hidden">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="text-lg font-semibold text-gray-800">What kind of support do you offer?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-blue-600 flex-shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-6 pb-6">
+                            <p class="text-gray-600 leading-relaxed">
+                                We offer 24/7 technical support, dedicated account managers, and a comprehensive knowledge base. Our support tiers range from standard email support to enterprise-level dedicated teams, ensuring you always have the help you need.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- Contact Section --- --><section id="contact" class="section py-20 md:py-28 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-blue-600 font-semibold uppercase tracking-wider">Contact Us</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">
+                        Get In Touch
+                    </h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">
+                        Have a project in mind or just want to learn more? We'd love to hear from you.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Contact Form --><form id="contact-form" class="bg-white p-8 rounded-lg shadow-xl border border-gray-100 reveal">
+                        <div class="mb-5">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-5">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200" placeholder="you@company.com" required>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200" placeholder="How can we help?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">
+                            Send Message
+                        </button>
+                        <p id="form-status" class="text-center mt-4 text-sm"></p>
+                    </form>
+                    
+                    <!-- Contact Info --><div class="space-y-8 reveal">
+                        <h3 class="text-2xl font-semibold text-gray-900">Our Office</h3>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">Address</h4>
+                                <p class="text-gray-600">123 Innovation Drive, Tech Park, Suite 404, San Francisco, CA 94105</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">Email</h4>
+                                <a href="mailto:hello@deeppebble.tech" class="text-gray-600 hover:text-blue-600 transition-colors">hello@deeppebble.tech</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">Phone</h4>
+                                <a href="tel:+14155551234" class="text-gray-600 hover:text-blue-600 transition-colors">+1 (415) 555-1234</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer ===== --><footer class="bg-gray-900 text-gray-400 pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <!-- Column 1: Logo & About --><div class="md:col-span-1">
+                    <a href="#home" class="text-2xl font-bold text-white mb-4 inline-block">
+                        Deep<span class="text-blue-500">Pebble</span>
+                    </a>
+                    <p class="pr-4">
+                        Pioneering intelligent solutions to drive progress and empower businesses for a smarter future.
+                    </p>
+                </div>
+                
+                <!-- Column 2: Quick Links --><div>
+                    <h5 class="text-lg font-semibold text-white mb-4 uppercase tracking-wider">Quick Links</h5>
+                    <nav class="flex flex-col space-y-3">
+                        <a href="#about" class="hover:text-white hover:translate-x-1 transition-all">About Us</a>
+                        <a href="#products" class="hover:text-white hover:translate-x-1 transition-all">Our Products</a>
+                        <a href="#faq" class="hover:text-white hover:translate-x-1 transition-all">FAQ</a>
+                        <a href="#contact" class="hover:text-white hover:translate-x-1 transition-all">Contact</a>
+                        <a href="#blog" class="hover:text-white hover:translate-x-1 transition-all">Blog</a>
+                    </nav>
+                </div>
+                
+                <!-- Column 3: Legal --><div>
+                    <h5 class="text-lg font-semibold text-white mb-4 uppercase tracking-wider">Legal</h5>
+                    <nav class="flex flex-col space-y-3">
+                        <a href="#" class="hover:text-white hover:translate-x-1 transition-all">Privacy Policy</a>
+                        <a href="#" class="hover:text-white hover:translate-x-1 transition-all">Terms of Service</a>
+                        <a href="#" class="hover:text-white hover:translate-x-1 transition-all">Cookie Policy</a>
+                    </nav>
+                </div>
+
+                <!-- Column 4: Social Media --><div>
+                    <h5 class="text-lg font-semibold text-white mb-4 uppercase tracking-wider">Connect</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all transform hover:scale-110" aria-label="Twitter">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white transition-all transform hover:scale-110" aria-label="LinkedIn">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-600 hover:text-white transition-all transform hover:scale-110" aria-label="GitHub">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom --><div class="border-t border-gray-800 pt-8 text-center">
+                <p>&copy; <span id="current-year"></span> Deep Pebble Tech. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JavaScript ===== --><script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Initialize Lucide Icons ---
+            lucide.createIcons();
+            
+            // --- Set Current Year in Footer ---
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // --- Side Panel (Mobile Menu) ---
+            const menuOpenBtn = document.getElementById('menu-open-btn');
+            const menuCloseBtn = document.getElementById('menu-close-btn');
+            const sidePanel = document.getElementById('side-panel');
+            const overlay = document.getElementById('overlay');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            
+            const openPanel = () => {
+                sidePanel.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                overlay.classList.add('opacity-100');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closePanel = () => {
+                sidePanel.classList.add('-translate-x-full');
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            };
+
+            menuOpenBtn.addEventListener('click', openPanel);
+            menuCloseBtn.addEventListener('click', closePanel);
+            overlay.addEventListener('click', closePanel);
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', closePanel);
+            });
+
+            // --- Header Style on Scroll ---
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+
+            // --- Scroll Reveal Animation ---
+            const revealElements = document.querySelectorAll('.reveal, .reveal-stagger');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // --- FAQ Accordion ---
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close other active items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+
+            // --- Active Nav Link on Scroll (Scrollspy) ---
+            const sections = document.querySelectorAll('section.section, section#home');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const headerHeight = header.offsetHeight;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - headerHeight - 20; // 20px offset
+                    if (window.pageYOffset >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-link-active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('nav-link-active');
+                    }
+                });
+            });
+
+            // --- Contact Form Submission (Mock) ---
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formStatus.textContent = 'Sending...';
+                formStatus.classList.remove('text-red-600');
+                formStatus.classList.add('text-gray-600');
+
+                // Mock API call
+                setTimeout(() => {
+                    formStatus.textContent = 'Message sent successfully! We will be in touch.';
+                    formStatus.classList.remove('text-gray-600');
+                    formStatus.classList.add('text-green-600');
+                    contactForm.reset();
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
+
